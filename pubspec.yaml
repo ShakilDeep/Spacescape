@@ -1,0 +1,118 @@
+name: spacescape
+description: "Spacescape - Augmented Interior Design Platform. Revolutionize home design with AR-powered visualization."
+publish_to: 'none'
+
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.10.1
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # UI & Design
+  cupertino_icons: ^1.0.8
+  google_fonts: ^6.2.1
+  flutter_svg: ^2.0.10+1
+  lottie: ^3.1.2
+  shimmer: ^3.0.0
+  cached_network_image: ^3.4.1
+  flutter_staggered_grid_view: ^0.7.0
+  smooth_page_indicator: ^1.2.0+3
+
+  # State Management
+  flutter_bloc: ^8.1.6
+  equatable: ^2.0.5
+
+  # Dependency Injection
+  get_it: ^8.0.2
+  injectable: ^2.5.0
+
+  # Navigation
+  go_router: ^14.6.2
+
+  # Firebase
+  firebase_core: ^3.8.0
+  firebase_auth: ^5.3.3
+  cloud_firestore: ^5.5.0
+  firebase_storage: ^12.3.6
+  firebase_analytics: ^11.3.6
+  firebase_crashlytics: ^4.1.6
+  firebase_messaging: ^15.1.6
+
+  # Networking
+  dio: ^5.7.0
+  retrofit: ^4.4.1
+  json_annotation: ^4.9.0
+  connectivity_plus: ^6.1.0
+
+  # Local Storage
+  hive: ^2.2.3
+  hive_flutter: ^1.1.0
+  flutter_secure_storage: ^9.2.2
+  shared_preferences: ^2.3.3
+
+  # AR & 3D
+  # Using model_viewer_plus which has built-in AR support via Scene Viewer (Android) and Quick Look (iOS)
+  model_viewer_plus: ^1.8.1
+  vector_math: ^2.1.4
+
+  # Camera & Media
+  camera: ^0.11.0+2
+  image_picker: ^1.1.2
+  permission_handler: ^11.3.1
+  photo_view: ^0.15.0
+
+  # AI & ML
+  google_generative_ai: ^0.4.6
+  speech_to_text: ^7.0.0
+  flutter_tts: ^4.2.0
+
+  # Payments
+  flutter_stripe: ^11.2.0
+  in_app_purchase: ^3.2.0
+
+  # Authentication
+  google_sign_in: ^6.2.2
+  sign_in_with_apple: ^6.1.3
+  local_auth: ^2.3.0
+
+  # Utilities
+  uuid: ^4.5.1
+  intl: ^0.19.0
+  url_launcher: ^6.3.1
+  share_plus: ^10.1.2
+  path_provider: ^2.1.5
+  package_info_plus: ^8.1.1
+  device_info_plus: ^11.1.1
+  logger: ^2.5.0
+  freezed_annotation: ^2.4.1
+  dartz: ^0.10.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  build_runner: ^2.4.13
+  freezed: ^2.4.7
+  json_serializable: ^6.8.0
+  injectable_generator: ^2.6.2
+  retrofit_generator: ^8.2.1
+  hive_generator: ^2.0.1
+  mocktail: ^1.0.4
+  bloc_test: ^9.1.7
+  integration_test:
+    sdk: flutter
+
+flutter:
+  uses-material-design: true
+
+  # Assets - directories must contain at least one file
+  # assets:
+  #   - assets/images/
+  #   - assets/icons/
+  #   - assets/animations/
+  #   - assets/models/
+
+  # Fonts are loaded dynamically via google_fonts package
