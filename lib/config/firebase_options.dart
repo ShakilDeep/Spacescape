@@ -51,10 +51,9 @@ class DefaultFirebaseOptions {
     storageBucket: 'augmented-interior-design-app.firebasestorage.app',
   );
 
-  // TODO: Add iOS configuration after creating iOS app in Firebase Console
   static const FirebaseOptions ios = FirebaseOptions(
-    apiKey: 'YOUR_IOS_API_KEY',
-    appId: 'YOUR_IOS_APP_ID',
+    apiKey: 'AIzaSyClJFsZb7jUrQ_RerY0I-Jm_R8KdKehHEQ',
+    appId: '1:1087572973884:ios:3bd503765ca86d4bfba640',
     messagingSenderId: '1087572973884',
     projectId: 'augmented-interior-design-app',
     storageBucket: 'augmented-interior-design-app.firebasestorage.app',

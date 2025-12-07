@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
+
 import 'package:go_router/go_router.dart';
 import '../features/auth/bloc/auth_bloc.dart';
 import '../features/auth/bloc/auth_state.dart';
@@ -13,7 +13,7 @@ import '../features/catalog/pages/product_detail_page.dart';
 import '../features/projects/pages/projects_page.dart';
 import '../features/projects/pages/project_detail_page.dart';
 import '../features/ai_assistant/pages/ai_assistant_page.dart';
-import '../features/ai_analysis/pages/ai_analysis_page_working.dart';
+import '../features/ai_analysis/pages/ai_analysis_page.dart';
 
 import '../features/profile/pages/profile_page.dart';
 
@@ -29,7 +29,8 @@ class AppRouter {
     redirect: (context, state) {
       final authState = authBloc.state;
       final isOnboarding = state.matchedLocation == '/onboarding';
-      final isAuth = state.matchedLocation.startsWith('/login') ||
+      final isAuth =
+          state.matchedLocation.startsWith('/login') ||
           state.matchedLocation.startsWith('/register') ||
           state.matchedLocation.startsWith('/forgot-password');
       final isSplash = state.matchedLocation == '/splash';
@@ -53,10 +54,7 @@ class AppRouter {
     },
     routes: [
       // Splash
-      GoRoute(
-        path: '/splash',
-        builder: (context, state) => const SplashPage(),
-      ),
+      GoRoute(path: '/splash', builder: (context, state) => const SplashPage()),
 
       // Onboarding
       GoRoute(
@@ -65,10 +63,7 @@ class AppRouter {
       ),
 
       // Auth Routes
-      GoRoute(
-        path: '/login',
-        builder: (context, state) => const LoginPage(),
-      ),
+      GoRoute(path: '/login', builder: (context, state) => const LoginPage()),
       GoRoute(
         path: '/register',
         builder: (context, state) => const RegisterPage(),
@@ -79,10 +74,7 @@ class AppRouter {
       ),
 
       // Main Routes
-      GoRoute(
-        path: '/home',
-        builder: (context, state) => const HomePage(),
-      ),
+      GoRoute(path: '/home', builder: (context, state) => const HomePage()),
 
       // Scanner
       GoRoute(
@@ -109,14 +101,10 @@ class AppRouter {
       ),
       GoRoute(
         path: '/product/:id',
-        builder: (context, state) => ProductDetailPage(
-          productId: state.pathParameters['id']!,
-        ),
+        builder: (context, state) =>
+            ProductDetailPage(productId: state.pathParameters['id']!),
       ),
-      GoRoute(
-        path: '/search',
-        builder: (context, state) => const SearchPage(),
-      ),
+      GoRoute(path: '/search', builder: (context, state) => const SearchPage()),
 
       // Projects
       GoRoute(
@@ -125,9 +113,8 @@ class AppRouter {
       ),
       GoRoute(
         path: '/project/:id',
-        builder: (context, state) => ProjectDetailPage(
-          projectId: state.pathParameters['id']!,
-        ),
+        builder: (context, state) =>
+            ProjectDetailPage(projectId: state.pathParameters['id']!),
       ),
 
       // AI Assistant
@@ -139,7 +126,7 @@ class AppRouter {
       // AI Analysis
       GoRoute(
         path: '/ai-analysis',
-        builder: (context, state) => const AIAnalysisPageWorking(),
+        builder: (context, state) => const AIAnalysisPage(),
       ),
 
       // Profile
@@ -174,11 +161,7 @@ class SplashPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const Scaffold(
-      body: Center(
-        child: CircularProgressIndicator(),
-      ),
-    );
+    return const Scaffold(body: Center(child: CircularProgressIndicator()));
   }
 }
 
@@ -256,7 +239,10 @@ class ErrorPage extends StatelessWidget {
           children: [
             const Icon(Icons.error_outline, size: 64, color: Colors.red),
             const SizedBox(height: 16),
-            Text('Page not found', style: Theme.of(context).textTheme.headlineSmall),
+            Text(
+              'Page not found',
+              style: Theme.of(context).textTheme.headlineSmall,
+            ),
             const SizedBox(height: 8),
             ElevatedButton(
               onPressed: () => context.go('/home'),
@@ -268,12 +254,3 @@ class ErrorPage extends StatelessWidget {
     );
   }
 }
-
-
-
-
-
-
-
-
-

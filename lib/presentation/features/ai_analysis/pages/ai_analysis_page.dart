@@ -34,6 +34,7 @@ class _AIAnalysisPageState extends State<AIAnalysisPage>
     _fadeAnimation = Tween<double>(begin: 0.0, end: 1.0).animate(
       CurvedAnimation(parent: _animationController, curve: Curves.easeInOut),
     );
+    _animationController.forward();
   }
 
   @override
@@ -97,11 +98,7 @@ class _AIAnalysisPageState extends State<AIAnalysisPage>
           gradient: LinearGradient(
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
-            colors: [
-              Color(0xFF1a1a2e),
-              Color(0xFF16213e),
-              Color(0xFF0f3460),
-            ],
+            colors: [Color(0xFF1a1a2e), Color(0xFF16213e), Color(0xFF0f3460)],
           ),
         ),
         child: SafeArea(
@@ -116,7 +113,8 @@ class _AIAnalysisPageState extends State<AIAnalysisPage>
                       _buildHeader(),
                       const SizedBox(height: 24),
                       _buildImageSection(),
-                      if (_selectedImage != null && _analysisResult == null) ...[
+                      if (_selectedImage != null &&
+                          _analysisResult == null) ...[
                         const SizedBox(height: 24),
                         _buildAnalyzeButton(),
                       ],
@@ -156,7 +154,11 @@ class _AIAnalysisPageState extends State<AIAnalysisPage>
                 color: Colors.white.withOpacity(0.1),
                 borderRadius: BorderRadius.circular(12),
               ),
-              child: const Icon(Icons.arrow_back_ios_new, color: Colors.white, size: 20),
+              child: const Icon(
+                Icons.arrow_back_ios_new,
+                color: Colors.white,
+                size: 20,
+              ),
             ),
             onPressed: () => Navigator.pop(context),
           ),
@@ -209,10 +211,7 @@ class _AIAnalysisPageState extends State<AIAnalysisPage>
               Colors.white.withOpacity(0.05),
             ],
           ),
-          border: Border.all(
-            color: Colors.white.withOpacity(0.2),
-            width: 1,
-          ),
+          border: Border.all(color: Colors.white.withOpacity(0.2), width: 1),
         ),
         child: _selectedImage != null
             ? _buildSelectedImage()
@@ -494,10 +493,7 @@ class _AIAnalysisPageState extends State<AIAnalysisPage>
         const SizedBox(height: 8),
         Text(
           'Our AI is examining lighting, colors, layout, and more',
-          style: TextStyle(
-            fontSize: 14,
-            color: Colors.white.withOpacity(0.6),
-          ),
+          style: TextStyle(fontSize: 14, color: Colors.white.withOpacity(0.6)),
           textAlign: TextAlign.center,
         ),
       ],
@@ -605,10 +601,7 @@ class _AIAnalysisPageState extends State<AIAnalysisPage>
               children: [
                 const Text(
                   'Overall Score',
-                  style: TextStyle(
-                    fontSize: 14,
-                    color: Colors.white70,
-                  ),
+                  style: TextStyle(fontSize: 14, color: Colors.white70),
                 ),
                 const SizedBox(height: 4),
                 Text(
@@ -758,9 +751,7 @@ class _AIAnalysisPageState extends State<AIAnalysisPage>
             Colors.white.withOpacity(0.05),
           ],
         ),
-        border: Border.all(
-          color: Colors.white.withOpacity(0.1),
-        ),
+        border: Border.all(color: Colors.white.withOpacity(0.1)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -782,10 +773,7 @@ class _AIAnalysisPageState extends State<AIAnalysisPage>
           ),
           Text(
             title,
-            style: const TextStyle(
-              fontSize: 14,
-              color: Colors.white70,
-            ),
+            style: const TextStyle(fontSize: 14, color: Colors.white70),
           ),
           ClipRRect(
             borderRadius: BorderRadius.circular(4),
@@ -813,7 +801,11 @@ class _AIAnalysisPageState extends State<AIAnalysisPage>
                 color: AppColors.warning.withOpacity(0.2),
                 borderRadius: BorderRadius.circular(10),
               ),
-              child: const Icon(Icons.flash_on, color: AppColors.warning, size: 20),
+              child: const Icon(
+                Icons.flash_on,
+                color: AppColors.warning,
+                size: 20,
+              ),
             ),
             const SizedBox(width: 12),
             const Text(
@@ -876,7 +868,11 @@ class _AIAnalysisPageState extends State<AIAnalysisPage>
                 color: AppColors.primary.withOpacity(0.2),
                 borderRadius: BorderRadius.circular(10),
               ),
-              child: const Icon(Icons.auto_awesome, color: AppColors.primary, size: 20),
+              child: const Icon(
+                Icons.auto_awesome,
+                color: AppColors.primary,
+                size: 20,
+              ),
             ),
             const SizedBox(width: 12),
             const Text(
@@ -903,10 +899,7 @@ class _AIAnalysisPageState extends State<AIAnalysisPage>
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         gradient: LinearGradient(
-          colors: [
-            AppColors.primary.withOpacity(0.1),
-            Colors.transparent,
-          ],
+          colors: [AppColors.primary.withOpacity(0.1), Colors.transparent],
         ),
         borderRadius: BorderRadius.circular(12),
         border: Border.all(color: AppColors.primary.withOpacity(0.2)),
@@ -918,9 +911,7 @@ class _AIAnalysisPageState extends State<AIAnalysisPage>
             width: 28,
             height: 28,
             decoration: BoxDecoration(
-              gradient: const LinearGradient(
-                colors: AppColors.primaryGradient,
-              ),
+              gradient: const LinearGradient(colors: AppColors.primaryGradient),
               borderRadius: BorderRadius.circular(8),
             ),
             child: Center(
@@ -938,7 +929,11 @@ class _AIAnalysisPageState extends State<AIAnalysisPage>
           Expanded(
             child: Text(
               text,
-              style: const TextStyle(color: Colors.white, fontSize: 14, height: 1.5),
+              style: const TextStyle(
+                color: Colors.white,
+                fontSize: 14,
+                height: 1.5,
+              ),
             ),
           ),
         ],
@@ -975,7 +970,10 @@ class _AIAnalysisPageState extends State<AIAnalysisPage>
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             _buildHelpItem('1', 'Take or upload a photo of your room'),
-            _buildHelpItem('2', 'Our AI analyzes lighting, colors, layout & more'),
+            _buildHelpItem(
+              '2',
+              'Our AI analyzes lighting, colors, layout & more',
+            ),
             _buildHelpItem('3', 'Get personalized design recommendations'),
             _buildHelpItem('4', 'Apply suggestions to transform your space'),
           ],
@@ -1018,7 +1016,10 @@ class _AIAnalysisPageState extends State<AIAnalysisPage>
           Expanded(
             child: Text(
               text,
-              style: TextStyle(color: Colors.white.withOpacity(0.8), fontSize: 14),
+              style: TextStyle(
+                color: Colors.white.withOpacity(0.8),
+                fontSize: 14,
+              ),
             ),
           ),
         ],

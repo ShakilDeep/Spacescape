@@ -1,23 +1,17 @@
 import 'dart:io';
 import 'dart:typed_data';
 import 'package:google_generative_ai/google_generative_ai.dart';
+import '../../core/utils/env_config.dart';
 
 /// Service for AI-powered room analysis using Google Gemini
 class GeminiAIService {
-  static const String _apiKey = 'AIzaSyBJOQYWLOozDVAnJnDgM2XUx-Zt7zJ4yxQ';
-  
   late final GenerativeModel _model;
   late final GenerativeModel _visionModel;
 
-  GeminiAIService() {
-    _model = GenerativeModel(
-      model: 'gemini-1.5-flash',
-      apiKey: _apiKey,
-    );
-    _visionModel = GenerativeModel(
-      model: 'gemini-1.5-flash',
-      apiKey: _apiKey,
-    );
+  GeminiAIService() :
+        assert(EnvConfig.geminiApiKey.isNotEmpty, 'GEMINI_API_KEY environment variable is required') {
+    _model = GenerativeModel(model: 'gemini-1.5-flash', apiKey: EnvConfig.geminiApiKey);
+    _visionModel = GenerativeModel(model: 'gemini-1.5-flash', apiKey: EnvConfig.geminiApiKey);
   }
 
   /// Analyze a room image and provide interior design suggestions
@@ -31,7 +25,9 @@ class GeminiAIService {
   }
 
   /// Analyze room image from bytes
-  Future<RoomAnalysisResult> analyzeRoomImageFromBytes(Uint8List imageBytes) async {
+  Future<RoomAnalysisResult> analyzeRoomImageFromBytes(
+    Uint8List imageBytes,
+  ) async {
     try {
       final prompt = '''
 Analyze this room image and provide detailed interior design recommendations. Please respond in the following JSON format:
@@ -78,10 +74,7 @@ Be specific and actionable in your recommendations. Consider the room's current 
 ''';
 
       final content = [
-        Content.multi([
-          TextPart(prompt),
-          DataPart('image/jpeg', imageBytes),
-        ])
+        Content.multi([TextPart(prompt), DataPart('image/jpeg', imageBytes)]),
       ];
 
       final response = await _visionModel.generateContent(content);
@@ -96,7 +89,8 @@ Be specific and actionable in your recommendations. Consider the room's current 
   /// Get design suggestions based on text description
   Future<String> getDesignSuggestions(String roomDescription) async {
     try {
-      final prompt = '''
+      final prompt =
+          '''
 As an expert interior designer, provide creative and practical design suggestions for the following room:
 
 $roomDescription
@@ -119,9 +113,13 @@ Be specific and actionable.
   }
 
   /// Chat with AI about interior design
-  Future<String> chat(String message, {List<String>? conversationHistory}) async {
+  Future<String> chat(
+    String message, {
+    List<String>? conversationHistory,
+  }) async {
     try {
-      final contextPrompt = '''
+      final contextPrompt =
+          '''
 You are Aria, an expert AI interior design assistant for the Spacescape app. 
 You help users design beautiful, functional spaces. Be friendly, creative, and helpful.
 Provide specific, actionable advice about furniture, colors, layouts, and decor.
@@ -129,7 +127,9 @@ Provide specific, actionable advice about furniture, colors, layouts, and decor.
 User message: $message
 ''';
 
-      final response = await _model.generateContent([Content.text(contextPrompt)]);
+      final response = await _model.generateContent([
+        Content.text(contextPrompt),
+      ]);
       return response.text ?? 'I apologize, I couldn\'t process that request.';
     } catch (e) {
       throw AIAnalysisException('Chat failed: $e');
@@ -232,14 +232,22 @@ class RoomAnalysisResult {
       roomType: json['room_type'] ?? 'Unknown',
       currentStyle: json['current_style'] ?? 'Mixed',
       overallScore: json['overall_score'] ?? 70,
-      lightingAnalysis: AnalysisSection.fromJson(json['lighting_analysis'] ?? {}),
+      lightingAnalysis: AnalysisSection.fromJson(
+        json['lighting_analysis'] ?? {},
+      ),
       colorPalette: ColorPaletteAnalysis.fromJson(json['color_palette'] ?? {}),
-      furnitureLayout: FurnitureLayoutAnalysis.fromJson(json['furniture_layout'] ?? {}),
-      spaceUtilization: AnalysisSection.fromJson(json['space_utilization'] ?? {}),
+      furnitureLayout: FurnitureLayoutAnalysis.fromJson(
+        json['furniture_layout'] ?? {},
+      ),
+      spaceUtilization: AnalysisSection.fromJson(
+        json['space_utilization'] ?? {},
+      ),
       recommendedFurniture: (json['recommended_furniture'] as List? ?? [])
           .map((f) => FurnitureRecommendation.fromJson(f))
           .toList(),
-      styleRecommendations: List<String>.from(json['style_recommendations'] ?? []),
+      styleRecommendations: List<String>.from(
+        json['style_recommendations'] ?? [],
+      ),
       quickWins: List<String>.from(json['quick_wins'] ?? []),
       rawResponse: jsonString,
     );
@@ -249,7 +257,9 @@ class RoomAnalysisResult {
     // Simple JSON parser for the expected format
     try {
       return Map<String, dynamic>.from(
-        Uri.splitQueryString(jsonString).map((key, value) => MapEntry(key, value)),
+        Uri.splitQueryString(
+          jsonString,
+        ).map((key, value) => MapEntry(key, value)),
       );
     } catch (e) {
       // Manual parsing fallback

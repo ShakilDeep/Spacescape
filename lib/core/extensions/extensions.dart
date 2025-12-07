@@ -36,11 +36,12 @@ extension BuildContextExtensions on BuildContext {
   );
   
   // Snackbar
-  void showSnackBar(String message, {bool isError = false}) {
+  void showSnackBar(String message, {bool isError = false, Duration? duration}) {
     ScaffoldMessenger.of(this).showSnackBar(
       SnackBar(
         content: Text(message),
         backgroundColor: isError ? colorScheme.error : null,
+        duration: duration ?? const Duration(seconds: 2),
       ),
     );
   }

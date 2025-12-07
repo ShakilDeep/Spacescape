@@ -1,7 +1,9 @@
 import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:permission_handler/permission_handler.dart';
 import '../../../../core/constants/app_colors.dart';
+import '../../../../core/extensions/extensions.dart';
 import '../../../../data/services/gemini_ai_service.dart';
 
 class AIAnalysisPageWorking extends StatefulWidget {
@@ -20,25 +22,74 @@ class _AIAnalysisPageWorkingState extends State<AIAnalysisPageWorking> {
   bool _isAnalyzing = false;
   String? _errorMessage;
 
+  Future<bool> _requestPermission(Permission permission) async {
+    try {
+      final status = await permission.request();
+      return status.isGranted;
+    } catch (e) {
+      print('Permission error: $e');
+      return false;
+    }
+  }
+
   Future<void> _pickImage(ImageSource source) async {
     try {
       setState(() => _errorMessage = null);
+      
+      // Request permission if camera
+      if (source == ImageSource.camera) {
+        final hasPermission = await _requestPermission(Permission.camera);
+        if (!hasPermission) {
+          setState(() => _errorMessage = 'Camera permission denied');
+          if (mounted) {
+            context.showSnackBar('Camera permission is required to take photos', isError: true);
+          }
+          return;
+        }
+      } else {
+        // Request gallery permission
+        final hasPermission = await _requestPermission(Permission.photos);
+        if (!hasPermission) {
+          setState(() => _errorMessage = 'Photo library permission denied');
+          if (mounted) {
+            context.showSnackBar('Photo library permission is required', isError: true);
+          }
+          return;
+        }
+      }
+
       final XFile? pickedFile = await _picker.pickImage(
         source: source,
         maxWidth: 1920,
         maxHeight: 1080,
         imageQuality: 85,
       );
+      
       if (pickedFile != null) {
-        setState(() => _selectedImage = File(pickedFile.path));
+        if (mounted) {
+          setState(() {
+            _selectedImage = File(pickedFile.path);
+            _errorMessage = null;
+          });
+          context.showSnackBar('Image selected successfully');
+        }
       }
     } catch (e) {
-      setState(() => _errorMessage = 'Failed to pick image: $e');
+      print('Pick image error: $e');
+      if (mounted) {
+        setState(() => _errorMessage = 'Failed to pick image: $e');
+        context.showSnackBar('Error picking image: $e', isError: true);
+      }
     }
   }
 
   Future<void> _analyzeImage() async {
-    if (_selectedImage == null) return;
+    if (_selectedImage == null) {
+      setState(() => _errorMessage = 'Please select an image first');
+      return;
+    }
+    
+    if (!mounted) return;
     
     setState(() {
       _isAnalyzing = true;
@@ -46,16 +97,38 @@ class _AIAnalysisPageWorkingState extends State<AIAnalysisPageWorking> {
     });
 
     try {
+      // Show analyzing message
+      if (mounted) {
+        context.showSnackBar('Analyzing your room...', duration: const Duration(seconds: 5));
+      }
+
       final result = await _aiService.analyzeRoomImage(_selectedImage!);
-      setState(() {
-        _analysisResult = result;
-        _isAnalyzing = false;
-      });
+      
+      if (mounted) {
+        setState(() {
+          _analysisResult = result;
+          _isAnalyzing = false;
+        });
+        context.showSnackBar('Analysis complete!');
+      }
+    } on AIAnalysisException catch (e) {
+      print('AI Analysis Exception: $e');
+      if (mounted) {
+        setState(() {
+          _errorMessage = 'AI Analysis Error: ${e.message}';
+          _isAnalyzing = false;
+        });
+        context.showSnackBar('Analysis failed: ${e.message}', isError: true);
+      }
     } catch (e) {
-      setState(() {
-        _errorMessage = 'Analysis failed: $e';
-        _isAnalyzing = false;
-      });
+      print('Analysis error: $e');
+      if (mounted) {
+        setState(() {
+          _errorMessage = 'Analysis failed: ${e.toString()}';
+          _isAnalyzing = false;
+        });
+        context.showSnackBar('Error during analysis: $e', isError: true);
+      }
     }
   }
 

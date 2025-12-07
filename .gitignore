@@ -12,6 +12,19 @@
 .swiftpm/
 migrate_working_dir/
 
+# Sensitive files
+android/app/google-services.json
+android/key.properties
+*.jks
+*.keystore
+*.p12
+*.pem
+*.key
+*.crt
+.env
+.env.*
+!*.example
+
 # IntelliJ related
 *.iml
 *.ipr
